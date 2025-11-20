@@ -129,3 +129,31 @@ for ($i=0; $i < 4; $i++) {
     $jumlah[$i] = rand(1,5);
 }
 
+// Tampilkan Tabel
+echo "<table>
+<tr>
+    <th>Kode</th>
+    <th>Nama Barang</th>
+    <th>Harga</th>
+    <th>Jumlah</th>
+    <th>Total</th>
+</tr>";
+
+foreach ($beli as $i => $idx) {
+    $sub = $harga_barang[$idx] * $jumlah[$i];
+    $grandtotal += $sub;
+
+    echo "<tr>
+        <td>{$kode_barang[$idx]}</td>
+        <td>{$nama_barang[$idx]}</td>
+        <td>Rp ".number_format($harga_barang[$idx],0,',','.')."</td>
+        <td>{$jumlah[$i]}</td>
+        <td class='right'>Rp ".number_format($sub,0,',','.')."</td>
+    </tr>";
+}
+
+echo "</table><br>";
+
+// Commit 8 – Total Belanja
+echo "<p class='right total-row'>Total Belanja : Rp ".number_format($grandtotal,0,',','.')."</p>";
+
