@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Jika belum login → kembalikan ke index
+// Cek login
 if (!isset($_SESSION['username'])) {
     header("Location: index.php");
     exit;
@@ -9,19 +9,112 @@ if (!isset($_SESSION['username'])) {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
     <title>Dashboard Penjualan</title>
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a4fb5;
+        }
+
+        .role {
+            font-size: 12px;
+            margin-top: -3px;
+            color: gray;
+        }
+
+        .logout-btn {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        th, td {
+            border: 1px solid #cfd7e3;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #f3f6fb;
+        }
+
+        .right {
+            text-align: right;
+            padding-right: 20px !important;
+        }
+
+        .total-row {
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
 
-<h2>-- POLGAN MART --</h2>
+<!-- HEADER -->
+<div class="navbar">
+    <div>
+        <div class="brand">--POLGAN MART--</div>
+        <div class="role">Sistem Penjualan Sederhana</div>
+    </div>
 
-<p>Selamat datang, <b><?php echo $_SESSION['username']; ?></b></p>
+    <div style="text-align:right;">
+        Selamat datang, <b><?php echo $_SESSION['username']; ?></b>!<br>
+        <a href="logout.php"><button class="logout-btn">Logout</button></a>
+    </div>
+</div>
 
-<a href="logout.php">Logout</a>
+
+<!-- DASHBOARD -->
+<div class="container">
+    <h2>Daftar Pembelian</h2>
+    <p style="text-align:center; color:gray; margin-top:-10px;">Daftar pembelian dibuat secara acak tiap kali halaman dimuat</p>
+
+<?php
+// Commit 5 – Data Barang
+$kode_barang  = ["K001","K002","K003","K004","K005"];
+$nama_barang  = ["Teh Pucuk","Sukro","Sprite","Chitose","Cimory"];
+$harga_barang = [5000, 1000, 4000, 3000, 6000];
 
 
-<hr>
-
-</html>
