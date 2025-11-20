@@ -117,4 +117,15 @@ $kode_barang  = ["K001","K002","K003","K004","K005"];
 $nama_barang  = ["Teh Pucuk","Sukro","Sprite","Chitose","Cimory"];
 $harga_barang = [5000, 1000, 4000, 3000, 6000];
 
+// Commit 6 – Generate Random Pembelian
+$beli = [];
+$jumlah = [];
+$total = [];
+$grandtotal = 0;
+
+for ($i=0; $i < 4; $i++) {
+    $index = rand(0,4);
+    $beli[$i] = $index;
+    $jumlah[$i] = rand(1,5);
+}
 
