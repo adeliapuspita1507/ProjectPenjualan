@@ -1,28 +1,46 @@
-<!-- Commit 2: Mendesain form login -->
-<!-- index.php -->
 <?php
 session_start();
-if (isset($_SESSION['username'])) {
-    header("Location: dashboard.php");
+
+// Proses Login
+if (isset($_POST['login'])) {
+    $user = $_POST['username'];
+    $pass = $_POST['password'];
+
+    if ($user == "admin" && $pass == "1234") {
+        $_SESSION['username'] = $user;
+        header("Location: dashboard.php");
+        exit;
+    } else {
+        $error = "Username atau Password salah!";
+    }
 }
 ?>
 
 <!DOCTYPE html>
 <html>
-<head><title>Login</title></head>
+<head>
+    <title>Login Sistem Penjualan</title>
+</head>
 <body>
 
-<h2>Login Sistem Penjualan</h2>
+<h1>Login Sistem Penjualan</h1>
 
 <form action="" method="POST">
-    Username: <input type="text" name="username"><br><br>
-    Password: <input type="password" name="password"><br><br>
+
+    <p>Username: 
+        <input type="text" name="username">
+    </p>
+
+    <p>Password: 
+        <input type="password" name="password">
+    </p>
+
     <button type="submit" name="login">Login</button>
 </form>
 
 <?php
-if (isset($_GET['error'])) {
-    echo "<p style='color:red;'>Username atau Password salah!</p>";
+if (isset($error)) {
+    echo "<p style='color:red;'>$error</p>";
 }
 ?>
 
