@@ -1,3 +1,4 @@
+<!-- Commit 2: Mendesain form login -->
 <!-- index.php -->
 <?php
 session_start();
