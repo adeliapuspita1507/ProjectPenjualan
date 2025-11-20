@@ -157,3 +157,22 @@ echo "</table><br>";
 // Commit 8 – Total Belanja
 echo "<p class='right total-row'>Total Belanja : Rp ".number_format($grandtotal,0,',','.')."</p>";
 
+// Commit 9 – Diskon
+if ($grandtotal < 50000) {
+    $diskon = 0.05;
+} elseif ($grandtotal <= 100000) {
+    $diskon = 0.10;
+} else {
+    $diskon = 0.15;
+}
+
+$potongan = $grandtotal * $diskon;
+$totalbayar = $grandtotal - $potongan;
+
+echo "<p class='right total-row'>Diskon : Rp ".number_format($potongan,0,',','.')." (".($diskon*100)."%)</p>";
+echo "<p class='right total-row'>Total Bayar : Rp ".number_format($totalbayar,0,',','.')."</p>";
+?>
+</div>
+
+</body>
+</html>
